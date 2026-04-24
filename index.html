@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Science Wiki</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <img src="logo.png" alt="Logo" />
+        <div>
+          <div class="title">Data Science Wiki</div>
+          <div class="subtitle">Projects • Notes • Experiments</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="active" href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <input class="search" id="search" placeholder="Quick filter projects…" />
+        <h3>Wiki</h3>
+        <ul class="toc">
+          <li><a href="projects.html">All projects</a></li>
+          <li><a href="projects.html#featured">Featured</a></li>
+          <li><a href="about.html#contact">Contact</a></li>
+        </ul>
+        <h3>Links</h3>
+        <ul class="toc">
+          <li><a href="#" onclick="alert('Add your GitHub link in the HTML'); return false;">GitHub</a></li>
+          <li><a href="#" onclick="alert('Add your LinkedIn link in the HTML'); return false;">LinkedIn</a></li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <span class="badge">Wiki-style portfolio</span>
+        <h1>Welcome</h1>
+        <p>
+          This is a lightweight, Notion-ish site to showcase data science work: each project is a “page”
+          with a consistent structure (Problem → Data → Approach → Results → Next steps).
+        </p>
+
+        <h2>Featured projects</h2>
+        <div class="cardgrid" id="featuredGrid">
+          <a class="card" href="project-template.html">
+            <h3>Project Title (Template)</h3>
+            <div class="meta">EDA • Modeling • Visualization</div>
+            <div class="tags">
+              <span class="tag">python</span>
+              <span class="tag">sklearn</span>
+              <span class="tag">time-series</span>
+            </div>
+          </a>
+          <a class="card" href="project-template.html">
+            <h3>Customer Churn (Example)</h3>
+            <div class="meta">Classification • Business metrics</div>
+            <div class="tags">
+              <span class="tag">xgboost</span>
+              <span class="tag">shap</span>
+              <span class="tag">mlops</span>
+            </div>
+          </a>
+        </div>
+
+        <hr />
+        <p class="footer">
+          Tip: duplicate <code>project-template.html</code> for each project and link it from <code>projects.html</code>.
+        </p>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Simple client-side filter (filters project cards by text)
+    const search = document.getElementById('search');
+    const grid = document.getElementById('featuredGrid');
+    search?.addEventListener('input', () => {
+      const q = search.value.toLowerCase();
+      grid.querySelectorAll('.card').forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(q) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
